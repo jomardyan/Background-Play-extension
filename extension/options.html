@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="settings"></title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body class="options">
+  <form id="settings">
+    <fieldset id="editor" disabled>
+      <header>
+        <div class="container row">
+          <div class="brand">
+            <img src="icons/icon48.png" width="31" height="31" alt="">
+            <span data-i18n="extensionName"></span>
+          </div>
+          <div class="actions">
+            <input id="importFile" type="file" accept=".json,application/json" hidden>
+            <button type="button" id="import">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+              <span data-i18n="importJSON"></span>
+            </button>
+            <button type="button" id="export">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+              <span data-i18n="exportJSON"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container">
+        <div class="row heading">
+          <h1 data-i18n="settings"></h1>
+          <div class="actions">
+            <button type="button" id="discard" class="quiet" data-i18n="discard" hidden></button>
+            <button id="save" type="submit" class="primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+              <span data-i18n="save"></span>
+            </button>
+          </div>
+        </div>
+        <div id="notice" role="status" data-i18n="loading"></div>
+
+        <section class="panel" id="defaults">
+          <h2>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3m6 0h9M3 17h9m6 0h3"/><circle cx="9" cy="7" r="3"/><circle cx="15" cy="17" r="3"/></svg>
+            <span data-i18n="defaults"></span>
+          </h2>
+          <div class="grid">
+            <label>
+              <span class="row">
+                <strong data-i18n="globalMode"></strong>
+                <input type="checkbox" class="switch" id="globalMode" name="globalMode" role="switch" data-label="globalMode">
+              </span>
+              <small data-i18n="globalHint"></small>
+            </label>
+            <label>
+              <span class="row">
+                <strong data-i18n="autoNext"></strong>
+                <input type="checkbox" class="switch" id="autoNext" name="autoNext" role="switch" data-label="autoNext">
+              </span>
+              <small data-i18n="autoNextHint"></small>
+            </label>
+            <label>
+              <span class="row">
+                <strong data-i18n="harden"></strong>
+                <input type="checkbox" class="switch" id="harden" name="harden" role="switch" data-label="harden">
+              </span>
+              <small data-i18n="hardenHint"></small>
+            </label>
+          </div>
+          <div class="grid">
+            <label>
+              <strong data-i18n="intentWindow"></strong>
+              <span class="unit">
+                <input type="number" id="intentMs" name="intentMs" min="0" max="10000" required data-label="intentWindow">
+                <span>ms</span>
+              </span>
+              <small data-i18n="intentHint"></small>
+            </label>
+            <label>
+              <strong data-i18n="nextDelay"></strong>
+              <span class="unit">
+                <input type="number" id="delayMs" name="delayMs" min="0" max="60000" required data-label="nextDelay">
+                <span>ms</span>
+              </span>
+              <small data-i18n="delayHint"></small>
+            </label>
+            <label>
+              <strong data-i18n="safetyStop"></strong>
+              <span class="unit">
+                <input type="number" id="safetyStop" name="safetyStop" min="0" max="1000" required data-label="safetyStop">
+                <span data-i18n="lessons"></span>
+              </span>
+              <small data-i18n="safetyHint"></small>
+            </label>
+          </div>
+        </section>
+
+        <section class="panel rules">
+          <div class="row rule-heading">
+            <div>
+              <h2>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a15 15 0 0 0 0 19 15 15 0 0 0 0-19Z"/></svg>
+                <span data-i18n="siteRules"></span>
+              </h2>
+              <small data-i18n="rulesHint"></small>
+            </div>
+            <button type="button" id="addSite">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+              <span data-i18n="addSite"></span>
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table id="rules" data-label="siteRules">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="origin"></th>
+                  <th scope="col" class="toggle" data-i18n="enabled"></th>
+                  <th scope="col" class="toggle" data-i18n="autoNext"></th>
+                  <th scope="col" class="delay" data-i18n="delayMs"></th>
+                  <th scope="col" data-i18n="nextSelector"></th>
+                  <th scope="col" data-i18n="frameOrigins"></th>
+                  <th scope="col" class="remove" data-label="removeSite"></th>
+                </tr>
+              </thead>
+              <tbody id="sites"></tbody>
+            </table>
+          </div>
+          <div id="empty" hidden>
+            <strong data-i18n="emptyRules"></strong>
+            <small data-i18n="emptyHint"></small>
+          </div>
+        </section>
+      </main>
+    </fieldset>
+  </form>
+  <template id="siteRule">
+    <tr>
+      <td><input type="url" name="origin" placeholder="https://example.org" data-label="origin" required spellcheck="false"></td>
+      <td class="toggle"><input type="checkbox" role="switch" name="enabled" class="switch" data-label="enabled"></td>
+      <td class="toggle"><input type="checkbox" role="switch" name="autoNext" class="switch" data-label="autoNext"></td>
+      <td><input type="number" name="delayMs" min="0" max="60000" required data-label="delayMs"></td>
+      <td><input type="text" name="nextSelector" maxlength="512" data-label="nextSelector" data-placeholder="automatic" spellcheck="false"></td>
+      <td><input type="text" name="frameOrigins" placeholder="https://player.example.org" data-label="frameOrigins" spellcheck="false"></td>
+      <td>
+        <button type="button" class="quiet delete" data-label="removeSite">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18m-13 0 1-3h6l1 3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 4 .3 7m3.7-7-.3 7"/></svg>
+        </button>
+      </td>
+    </tr>
+  </template>
+</body>
+</html>

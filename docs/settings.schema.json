@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Background Play settings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "defaults", "sites"],
+  "properties": {
+    "version": { "const": 1 },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intentMs", "delayMs", "safetyStop", "globalMode", "autoNext", "harden"],
+      "properties": {
+        "intentMs": { "type": "integer", "minimum": 0, "maximum": 10000, "default": 1000 },
+        "delayMs": { "$ref": "#/$defs/delayMs", "default": 2500 },
+        "safetyStop": {
+          "description": "Consecutive automatic advances allowed. Zero disables the limit.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000,
+          "default": 0
+        },
+        "globalMode": { "type": "boolean", "default": false },
+        "autoNext": { "type": "boolean", "default": false },
+        "harden": { "type": "boolean", "default": false }
+      }
+    },
+    "sites": {
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/origin" },
+      "additionalProperties": { "$ref": "#/$defs/rule" }
+    }
+  },
+  "$defs": {
+    "origin": {
+      "description": "HTTP(S) origin with optional port and trailing slash. The browser validates and normalizes each origin.",
+      "type": "string",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://(?:\\[[a-fA-F\\d:.]+\\]|[^\\s:/?#\\\\@*%\\[\\]]+)(?::\\d{1,5})?/?$"
+    },
+    "delayMs": { "type": "integer", "minimum": 0, "maximum": 60000 },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["enabled", "autoNext", "delayMs", "nextSelector", "frameOrigins"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "autoNext": { "type": "boolean" },
+        "delayMs": { "$ref": "#/$defs/delayMs" },
+        "nextSelector": {
+          "description": "CSS selector checked in the browser. Leave empty for automatic detection.",
+          "type": "string",
+          "maxLength": 512
+        },
+        "frameOrigins": { "type": "array", "items": { "$ref": "#/$defs/origin" } }
+      }
+    }
+  }
+}

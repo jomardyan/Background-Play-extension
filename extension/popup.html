@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="extensionName"></title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <header class="row">
+    <h1 class="brand"><img src="icons/icon48.png" width="28" height="28" alt=""><span data-i18n="extensionName"></span></h1>
+    <button id="options" class="quiet">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9.6 3.2 10 2h4l.4 1.2a3.4 3.4 0 0 0 4 2.3l1.2-.3 2 3.5-.9.9a3.4 3.4 0 0 0 0 4.8l.9.9-2 3.5-1.2-.3a3.4 3.4 0 0 0-4 2.3L14 22h-4l-.4-1.2a3.4 3.4 0 0 0-4-2.3l-1.2.3-2-3.5.9-.9a3.4 3.4 0 0 0 0-4.8l-.9-.9 2-3.5 1.2.3a3.4 3.4 0 0 0 4-2.3Z"/>
+        <circle cx="12" cy="12" r="3.3"/>
+      </svg>
+      <span data-i18n="settings"></span>
+    </button>
+  </header>
+
+  <main>
+    <label class="site row" id="site">
+      <span class="truncate">
+        <span class="state" id="state" data-i18n="loading"></span>
+        <strong id="origin" class="truncate"></strong>
+      </span>
+      <input type="checkbox" class="switch" id="enabled" role="switch" data-label="toggleCommand" disabled>
+      <svg class="wave" viewBox="0 0 340 48" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-5 28 Q50 8 130 29 T280 22 T390 34"/>
+        <path d="M-5 32 Q50 12 130 33 T280 26 T390 38"/>
+        <path d="M-5 36 Q50 16 130 37 T280 30 T390 42"/>
+        <path d="M-5 40 Q50 20 130 41 T280 34 T390 46"/>
+        <path d="M-5 44 Q50 24 130 45 T280 38 T390 50"/>
+      </svg>
+    </label>
+    <div id="notice" role="status" hidden></div>
+    <div id="controls" hidden>
+      <dl class="stats">
+        <div>
+          <dt>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3Z"/></svg>
+            <span data-i18n="mediaCount"></span>
+          </dt>
+          <dd id="count">0</dd>
+        </div>
+        <div>
+          <dt>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6.5V12l3.5 2"/></svg>
+            <span data-i18n="lastResume"></span>
+          </dt>
+          <dd id="lastResume">—</dd>
+        </div>
+      </dl>
+      <fieldset id="quick" class="panel" disabled>
+        <label class="row">
+          <span>
+            <strong data-i18n="autoNext"></strong>
+            <small data-i18n="autoNextHint"></small>
+          </span>
+          <input type="checkbox" id="autoNext" role="switch" class="switch" data-label="autoNext">
+        </label>
+        <label class="row">
+          <span data-i18n="nextDelay"></span>
+          <span class="unit">
+            <input id="delayMs" type="number" min="0" max="60000" required data-label="nextDelay">
+            <span>ms</span>
+          </span>
+        </label>
+        <div class="row">
+          <div class="truncate">
+            <span data-i18n="nextButton"></span>
+            <small id="selector" class="truncate" data-i18n="automatic"></small>
+          </div>
+          <button id="pickNext">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m1-12 12 5-5 2-2 5Z"/></svg>
+            <span data-i18n="pickNext"></span>
+          </button>
+        </div>
+      </fieldset>
+      <footer id="shortcut" class="row" hidden>
+        <span data-i18n="shortcut"></span>
+        <kbd id="keys"></kbd>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
