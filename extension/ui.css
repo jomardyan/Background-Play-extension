@@ -65,6 +65,14 @@ svg {
 }
 #notice.error { background: #ffebeb; color: #9c2c32; }
 
+/* Show the disclosure before enabling a site or saving edited settings. */
+.data-use { color: var(--muted); font-size: 14px; margin: 0 0 18px; }
+.data-use a { color: var(--teal); font-weight: 600; }
+.popup .data-use { margin: 14px 0; font-size: 13px; }
+.popup:has(#enabled:checked) .data-use,
+.popup:has(#enabled:not(:checked)) .stats,
+.options:has(#discard[hidden]) .data-use { display: none; }
+
 /* Shared controls */
 button, input, .unit {
   color: var(--ink);

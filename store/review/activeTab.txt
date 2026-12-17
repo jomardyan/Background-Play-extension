@@ -1,0 +1,1 @@
+When the user invokes the toolbar or keyboard command, activeTab identifies the current site's origin. The popup shows the right site and can request ongoing access for that site without requiring the tabs permission.

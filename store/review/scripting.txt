@@ -1,0 +1,1 @@
+Register packaged scripts at document start to handle page visibility and focus, detect media pauses and endings, and apply site rules in approved frames. Inject the control picker on request and update or remove playback guards in open tabs when the user changes a rule.

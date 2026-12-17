@@ -162,14 +162,22 @@ chrome.runtime.onMessage.addListener((message, sender, respond) => {
 async function toggle(tab) {
   const origin = originOf(tab?.url);
   if (!origin) return;
-  // Request missing access in the command's user gesture, before entering
-  // a Web Lock. Existing grants need no prompt when toggling back on.
+  // Show the data-use notice before the first host grant. Subsequent
+  // keyboard toggles work directly with the user's existing permission.
   const enabled = ruleFor(await activeSettings(), origin).enabled;
   if (!enabled) {
     const { frameOrigins } = ruleFor(await readSettings(), origin);
     const origins = [...new Set([origin, ...frameOrigins].map(permissionFor))];
-    if (!await chrome.permissions.contains({ origins }) &&
-        !await chrome.permissions.request({ origins })) return;
+    if (!await chrome.permissions.contains({ origins })) {
+      // Chrome versions before 127 restrict openPopup to managed installs.
+      if (chrome.action.openPopup) {
+        try {
+          await chrome.action.openPopup();
+          return;
+        } catch { /* Older browsers use the native permission prompt. */ }
+      }
+      if (!await chrome.permissions.request({ origins })) return;
+    }
   }
   await withSettings(async () => update(await readSettings(), origin, { enabled: !enabled }));
 }

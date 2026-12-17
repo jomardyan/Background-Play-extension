@@ -1,0 +1,11 @@
+No account, payment or region-specific access is needed. The extension is off by default. Test on a normal HTTP or HTTPS page with HTML audio or video.
+
+For a repeatable test, download https://github.com/jomardyan/Background-Play-extension/raw/refs/heads/main/store/demo/index.html into an empty directory. From that directory run python3 -m http.server 8765 --bind 127.0.0.1 and open http://127.0.0.1:8765/ in a tab. The demo generates its 15-second audio locally.
+
+1. With the extension off, press Play. The demo pauses once at three seconds.
+2. Reload the page. Open the extension, review the data-use notice, turn on this site and grant access. Press Play and switch tabs. After five seconds, return. Playback should have resumed and the toolbar badge should show one tracked item.
+3. Press the demo's Pause button. Playback should stay paused. Press Play to resume.
+4. Turn on Auto-next. Choose Pick Next, click Next lesson and save the unique #next-lesson selector. Selecting it does not navigate. Reload the page and play the test track through to the end without interacting during the delay. After 2.5 seconds the lesson number should increase once. The new lesson starts paused.
+5. Turn off the site to stop the extension. Revoke the local host grant separately in the browser's extension settings if desired.
+
+On enabled sites the page-world script reports the document as visible and focused and filters page-level focus and visibility events. The optional Compatibility mode wraps the replacement functions in proxies so they appear native to page scripts. It is off by default. All scripts are bundled and readable. No progress records are changed.

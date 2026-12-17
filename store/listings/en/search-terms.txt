@@ -1,0 +1,7 @@
+background playback
+audio
+video
+online courses
+lectures
+auto resume
+next lesson

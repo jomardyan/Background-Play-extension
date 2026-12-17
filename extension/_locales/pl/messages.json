@@ -2,6 +2,8 @@
   "extensionName": { "message": "Background Play" },
   "extensionDescription": { "message": "Odtwarzaj multimedia po zmianie karty lub okna. Wybierz witryny i automatycznie rozpoczynaj kolejne lekcje." },
   "toggleCommand": { "message": "Włącz lub wyłącz Background Play w tej witrynie" },
+  "dataUse": { "message": "Włączając witrynę, zezwalasz na lokalne użycie zdarzeń odtwarzacza, czasu interakcji i etykiet przycisków do wznawiania nagrań i wyszukiwania przycisku „Dalej”. Przeglądarka może synchronizować adresy witryn i odtwarzaczy, selektory oraz ustawienia." },
+  "privacyPolicy": { "message": "Polityka prywatności" },
   "settings": { "message": "Ustawienia" },
   "loading": { "message": "Wczytywanie…" },
   "unsupported": { "message": "Niedostępne tutaj" },

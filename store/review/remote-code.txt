@@ -1,0 +1,1 @@
+No. All executable code is packaged with the extension. It downloads no scripts, interpreters or executable configuration. Imported JSON is validated as settings. Saved selectors are CSS queries, never JavaScript.

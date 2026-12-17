@@ -42,9 +42,12 @@ test('popup toggles live, updates quick controls, and persists document_start sc
   assert.equal(await guarded(page), false);
   const panel = await popup();
   assert.equal(await panel.isChecked('#enabled'), false);
+  assert.ok(await panel.isVisible('#dataUse'));
+  assert.match(await panel.getAttribute('#dataUse a', 'href'), /main\/PRIVACY\.md$/);
   await panel.click('#enabled');
   await until(async () => (await panel.textContent('#count')) === '1', 'popup count');
   assert.equal(await guarded(page), true);
+  assert.ok(await panel.isHidden('#dataUse'));
   await panel.click('#autoNext');
   await panel.waitForSelector('#delayMs:enabled');
   await panel.fill('#delayMs', '450');

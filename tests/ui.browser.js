@@ -31,6 +31,7 @@ test('options create, edit, export and remove a rule while keeping defaults', as
   await field('nextSelector').fill('#custom');
   await field('frameOrigins').fill(video + ', ' + unrelated);
   await field('delayMs').fill('1500');
+  assert.ok(await options.isVisible('#dataUse'));
   await submit(options);
 
   const expected = configured(
@@ -109,6 +110,9 @@ test('Polish settings and unsupported-tab popup work with the shipped permission
   assert.ok(await panel.locator('#controls').isHidden());
   assert.ok(await panel.locator('#options').isEnabled());
   assert.equal(await options.locator('h1').innerText(), 'Ustawienia');
+  await options.click('#addSite');
+  assert.ok(await options.isVisible('#dataUse'));
+  assert.match(await options.getAttribute('#dataUse a', 'href'), /store\/privacy-pl\.md$/);
   assert.equal(await panel.locator('#origin').innerText(), 'Niedostępne tutaj');
   assert.equal(await panel.locator('#options').innerText(), 'Ustawienia');
   assert.deepEqual(errors, []);

@@ -27,4 +27,7 @@ export function showError(error, fallback = 'saveFailed') {
 }
 
 document.documentElement.lang = chrome.i18n.getUILanguage();
+const policy = document.documentElement.lang.startsWith('pl') ? 'store/privacy-pl.md' : 'PRIVACY.md';
+document.querySelector('#dataUse a').href =
+  'https://github.com/jomardyan/Background-Play-extension/blob/main/' + policy;
 localize();

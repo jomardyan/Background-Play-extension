@@ -1,0 +1,1 @@
+Playback can occur on any user-chosen HTTP or HTTPS site. Optional host access lets the extension run when the user returns to that site or switches tabs. It starts off everywhere, requests access for individual site and embedded player origins, and requests broad access only when the user chooses All sites. No site-specific list can cover the courses users select.

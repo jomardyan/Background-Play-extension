@@ -1,0 +1,23 @@
+Słuchaj wykładu i rób notatki w innej karcie. Background Play pomaga odtwarzać nagrania w tle na stronach, które wstrzymują dźwięk lub film po zmianie karty albo okna.
+
+Zacznij od jednej witryny
+
+Domyślnie rozszerzenie jest wyłączone we wszystkich witrynach. Otwórz lekcję, kliknij ikonę Background Play na pasku narzędzi i włącz rozszerzenie dla tej witryny. Gdy przeglądarka poprosi o dostęp do witryny, wyraź zgodę i rozpocznij odtwarzanie. Domyślny skrót Alt + Shift + Y włącza lub wyłącza rozszerzenie dla bieżącej witryny.
+
+Odtwarzanie w tle
+
+• Po włączeniu rozszerzenia strona traktuje kartę jako widoczną i aktywną. Jeśli odtwarzacz mimo to wstrzyma nagranie, rozszerzenie spróbuje je wznowić.
+• Rozszerzenie uznaje pauzę tuż po wykrytym kliknięciu, dotknięciu ekranu lub naciśnięciu klawisza za celową. W ustawieniach możesz zmienić czas ochrony pauzy. Niektóre odtwarzacze i klawisze multimedialne ukrywają te zdarzenia, więc odtwarzanie może się niespodziewanie wznowić.
+• Jeśli odtwarzacz wielokrotnie przerywa odtwarzanie, rozszerzenie przestaje je wznawiać i wyświetla ostrzeżenie na pasku narzędzi.
+
+Kolejna lekcja
+
+Włącz opcję „Kolejna lekcja”, aby po zakończeniu nagrania rozszerzenie kliknęło przycisk „Dalej”. Ustaw opóźnienie i limit automatycznych przejść. Jeśli rozszerzenie nie rozpozna przycisku, użyj opcji „Wskaż «Dalej»” i wybierz go na stronie.
+
+Dostęp do witryn i prywatność
+
+Niektóre osadzone odtwarzacze wymagają osobnego zezwolenia. Ich adresy możesz dodać w ustawieniach. Tam też włączysz opcję „Wszystkie witryny”, ustawisz wyjątki i wyeksportujesz lub zaimportujesz reguły.
+
+Przeglądarka może synchronizować ustawienia, w tym selektory przycisków oraz adresy witryn i osadzonych odtwarzaczy (protokół, host i port). Background Play przetwarza na Twoim urządzeniu informacje o odtwarzaniu, etykiety przycisków i czas ostatniej interakcji. Nie zapisuje historii odtwarzania ani informacji o tym, które klawisze naciskasz. Nie wysyła danych analitycznych do twórcy rozszerzenia.
+
+Niektóre odtwarzacze i ustawienia przeglądarki mogą ograniczać automatyczne odtwarzanie. Rozszerzenie nie pomija lekcji, nie oznacza ich jako ukończonych ani nie omija ograniczeń dostępu.

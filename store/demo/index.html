@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background Play · Local demo</title>
+  <link rel="icon" href="data:,">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: clamp(20px, 5vh, 60px) 20px;
+      color: #52657a;
+      background: #f5f8fa;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    header, .row, button { display: flex; align-items: center; gap: 10px; }
+    header, h1, h2, strong { color: #112439; }
+    header { font-size: 17px; font-weight: 700; }
+    small { margin-left: auto; font-size: 14px; font-weight: 500; color: #52657a; }
+    h1 { font-size: clamp(25px, 5vw, 32px); margin: 24px 0 6px; letter-spacing: -.03em; }
+    h2 { font-size: 21px; margin: 0; letter-spacing: -.02em; }
+    p { margin: 0; }
+    .player {
+      margin: 22px 0;
+      padding: 20px;
+      background: white;
+      border: 1px solid #dce5eb;
+      border-radius: 16px;
+      box-shadow: 0 3px 8px #16375508;
+    }
+    .row { flex-wrap: wrap; justify-content: space-between; }
+    .transport {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 16px 0;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    progress { flex: 1; min-width: 20px; height: 8px; appearance: none; }
+    progress::-webkit-progress-bar { background: #dce5eb; border-radius: 6px; }
+    progress::-webkit-progress-value { background: #00776f; border-radius: 6px; }
+    #status {
+      background: #e3f6f2;
+      color: #075d56;
+      padding: 9px 12px;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+    button {
+      background: #00776f;
+      color: white;
+      border: none;
+      border-radius: 9px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font: 600 15px/1.4 system-ui, sans-serif;
+    }
+    button:hover { background: #00645d; }
+    #playback { background: #112439; width: 78px; justify-content: center; }
+    #playback:hover { background: #33475e; }
+    button:focus-visible { outline: 3px solid #20acac; outline-offset: 3px; }
+    ol { padding-left: 22px; margin: 10px 0 0; }
+    li { padding-left: 5px; margin: 8px 0; }
+    li::marker { color: #00776f; font-weight: 700; }
+    code { color: #075d56; font-size: .94em; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="8" fill="#00776f"/>
+      <path d="M8 9v14l11-7z" fill="#fff"/>
+      <path d="M20 12q3 4 0 8m3-11q5 7 0 14" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/>
+    </svg>
+    Background Play <small>Local demo</small>
+  </header>
+  <main>
+    <h1>Test background playback</h1>
+    <p>Enable Background Play for this page and turn on <strong>Auto-next</strong>. Press
+      <strong>Play</strong>, switch tabs and come back after five seconds.</p>
+
+    <section class="player" aria-labelledby="lesson">
+      <div class="row">
+        <h2 id="lesson" aria-live="polite">Lesson 1</h2>
+        <span>Soft chimes · 15 seconds</span>
+      </div>
+      <audio id="chimes" preload="auto"></audio>
+      <div class="transport">
+        <button type="button" id="playback" aria-controls="chimes">Play</button>
+        <progress value="0" max="15" aria-label="Playback position"></progress>
+        <span><span id="time">0:00</span> / 0:15</span>
+      </div>
+      <div class="row">
+        <p id="status" role="status">Page pause scheduled for 0:03.</p>
+        <button type="button" id="next-lesson">Next lesson <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <h2>What to check</h2>
+    <ol>
+      <li><strong>Page pause.</strong> The page pauses the track once at 0:03. With the extension on, playback should resume. With it off, the track stays paused.</li>
+      <li><strong>Manual pause.</strong> Press Pause after 0:05. The track should stay paused until you press Play again.</li>
+      <li><strong>Auto-next.</strong> Let the track finish. After the configured delay, the lesson number should increase. Each new lesson waits for you to press Play.</li>
+      <li><strong>Picker.</strong> Choose <strong>Pick Next</strong> in the popup, click <strong>Next lesson</strong> above and save <code>#next-lesson</code>. Selecting the button should leave the lesson number unchanged.</li>
+    </ol>
+  </main>
+  <script>
+    // Generate a 15-second mono PCM WAV locally. Each note fades in and out.
+    function chimes() {
+      const rate = 8000;
+      const samples = rate * 15;
+      const wav = new DataView(new ArrayBuffer(44 + samples * 2));
+      function text(offset, value) {
+        for (let i = 0; i < value.length; i++) wav.setUint8(offset + i, value.charCodeAt(i));
+      }
+      text(0, 'RIFF');
+      wav.setUint32(4, wav.byteLength - 8, true);
+      text(8, 'WAVEfmt ');
+      wav.setUint32(16, 16, true);
+      wav.setUint16(20, 1, true);
+      wav.setUint16(22, 1, true);
+      wav.setUint32(24, rate, true);
+      wav.setUint32(28, rate * 2, true);
+      wav.setUint16(32, 2, true);
+      wav.setUint16(34, 16, true);
+      text(36, 'data');
+      wav.setUint32(40, samples * 2, true);
+      const notes = [262, 330, 392, 440, 392, 330, 294, 330];
+      for (let i = 0; i < samples; i++) {
+        const frequency = notes[Math.floor(i / rate) % notes.length];
+        const time = (i % rate) / rate;
+        const envelope = Math.min(1, time * 50) * (1 - time) ** 3;
+        const sample = 2600 * envelope * Math.sin(2 * Math.PI * frequency * time);
+        wav.setInt16(44 + i * 2, sample, true);
+      }
+      return new Blob([wav], { type: 'audio/wav' });
+    }
+
+    const audio = document.querySelector('audio');
+    const playback = document.getElementById('playback');
+    const progress = document.querySelector('progress');
+    const time = document.getElementById('time');
+    const statusLine = document.getElementById('status');
+    const scheduled = statusLine.textContent;
+    let lesson = 1;
+    let pagePaused = false;
+    audio.src = URL.createObjectURL(chimes());
+
+    // Course-style controls expose the user's pointer and keyboard input to the extension.
+    playback.addEventListener('click', async () => {
+      if (audio.paused) {
+        try {
+          await audio.play();
+        } catch {
+          statusLine.textContent = 'Could not play the track. Press Play to retry.';
+        }
+      } else {
+        audio.pause();
+        statusLine.textContent = 'Paused. Press Play to continue.';
+      }
+    });
+    audio.addEventListener('pause', () => { playback.textContent = 'Play'; });
+    audio.addEventListener('timeupdate', () => {
+      progress.value = audio.currentTime;
+      time.textContent = '0:' + String(Math.floor(audio.currentTime)).padStart(2, '0');
+      if (pagePaused || audio.paused || audio.currentTime < 3) return;
+      pagePaused = true;
+      audio.pause();
+      statusLine.textContent = 'The page paused playback at 0:03.';
+    });
+    audio.addEventListener('playing', () => {
+      playback.textContent = 'Pause';
+      statusLine.textContent = pagePaused ? 'Playback resumed after the page pause.' : scheduled;
+    });
+    audio.addEventListener('ended', () => {
+      pagePaused = false;
+      statusLine.textContent = 'Track finished. Waiting for the next lesson.';
+    });
+    document.getElementById('next-lesson').addEventListener('click', () => {
+      audio.pause();
+      audio.currentTime = 0;
+      pagePaused = false;
+      statusLine.textContent = scheduled;
+      document.getElementById('lesson').textContent = 'Lesson ' + ++lesson;
+    });
+  </script>
+</body>
+</html>

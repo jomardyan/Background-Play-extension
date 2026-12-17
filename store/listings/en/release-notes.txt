@@ -1,0 +1,3 @@
+Version 1.0.0
+
+Choose which sites can keep playing in the background. Set up optional lesson navigation with a delay, a button picker and a limit on consecutive advances. Import or export site rules as JSON. The interface is available in English and Polish.

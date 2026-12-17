@@ -53,7 +53,7 @@ export async function until(check, label, timeout = 6000) {
   throw new Error('Timed out waiting for ' + label);
 }
 
-export async function launch({ pregrant = true, locale = 'en-US' } = {}) {
+export async function launch({ pregrant = true, locale = 'en-US', deviceScaleFactor = 1 } = {}) {
   await mkdir('.playwright', { recursive: true });
   const dir = await mkdtemp(resolve('.playwright', 'test-'));
   const root = resolve(dir, 'extension');
@@ -68,7 +68,7 @@ export async function launch({ pregrant = true, locale = 'en-US' } = {}) {
     await writeFile(path, JSON.stringify(manifest));
   }
   const context = await chromium.launchPersistentContext(resolve(dir, 'profile'), {
-    channel: 'chromium', headless: true, locale, executablePath: process.env.BROWSER_PATH,
+    channel: 'chromium', headless: true, locale, deviceScaleFactor, executablePath: process.env.BROWSER_PATH,
     args: ['--disable-extensions-except=' + root, '--load-extension=' + root,
       '--autoplay-policy=no-user-gesture-required', '--lang=' + locale],
   });

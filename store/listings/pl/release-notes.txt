@@ -1,0 +1,3 @@
+Wersja 1.0.0
+
+Wybierz witryny, w których chcesz odtwarzać nagrania w tle. Włącz automatyczne przechodzenie do kolejnej lekcji, wskaż przycisk „Dalej” i ustaw opóźnienie oraz limit przejść. Importuj i eksportuj reguły w formacie JSON. Interfejs jest dostępny po polsku i angielsku.

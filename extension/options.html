@@ -35,12 +35,13 @@
           <h1 data-i18n="settings"></h1>
           <div class="actions">
             <button type="button" id="discard" class="quiet" data-i18n="discard" hidden></button>
-            <button id="save" type="submit" class="primary">
+            <button id="save" aria-describedby="dataUse" type="submit" class="primary">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
               <span data-i18n="save"></span>
             </button>
           </div>
         </div>
+        <p class="data-use" id="dataUse"><span data-i18n="dataUse"></span> <a data-i18n="privacyPolicy" target="_blank" rel="noopener noreferrer"></a></p>
         <div id="notice" role="status" data-i18n="loading"></div>
 
         <section class="panel" id="defaults">

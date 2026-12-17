@@ -1,0 +1,1 @@
+Keep web audio and video playing when the user switches tabs or windows on sites they enable, with optional automatic navigation to the next lesson when playback ends.

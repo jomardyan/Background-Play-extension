@@ -2,7 +2,7 @@
 
 Keep listening to a lecture, video or podcast while you work in another tab or window. Background Play is a Manifest V3 extension for desktop Chrome and Microsoft Edge. It starts **off everywhere**. Turn it on for one site, then choose whether each lesson should advance when its media finishes.
 
-[Extension specification](#extension-specification) · [Screenshots](#screenshots) · [Full requirements](docs/specification.md) · [Settings schema](docs/settings.schema.json)
+[Store upload kit](store/) · [Privacy policy](PRIVACY.md) · [Extension specification](#extension-specification) · [Screenshots](#screenshots) · [Full requirements](docs/specification.md) · [Settings schema](docs/settings.schema.json)
 
 ## Install from source
 
@@ -11,7 +11,7 @@ Keep listening to a lecture, video or podcast while you work in another tab or w
 3. Choose **Load unpacked** and select the [`extension/`](extension/) directory containing `manifest.json`. The extension runs directly from that folder.
 4. Pin **Background Play** to the toolbar. On a regular HTTP or HTTPS page, open the popup, turn on the site and approve access when prompted. Start playback as usual.
 
-The default shortcut is **Alt + Shift + Y**. Change it in `chrome://extensions/shortcuts` or `edge://extensions/shortcuts` if another application uses it. The toolbar shows **OFF**, **ON**, the number of tracked media elements, or **!** if a player repeatedly pauses itself.
+The default shortcut is **Alt + Shift + Y**. On a new site, the shortcut can open the popup for the first permission request. Change it in `chrome://extensions/shortcuts` or `edge://extensions/shortcuts` if another application uses it. The toolbar shows **OFF**, **ON**, the number of tracked media elements, or **!** if a player repeatedly pauses itself.
 
 ## Screenshots
 
@@ -52,7 +52,7 @@ The service worker registers scripts at `document_start` and keeps registrations
 
 ### Limits
 
-- A pause is classified by the timing of trusted input. An operating system can intercept media keys before the page receives them. Browser autoplay rules, discarded tabs, closed shadow roots and protected pages can limit playback.
+- A pause is classified by the timing of trusted input. Some native media controls and operating systems hide input events from the page. A manual pause can then be mistaken for a site pause. Browser autoplay rules, discarded tabs, closed shadow roots and protected pages can limit playback.
 - A cross-origin player may run early page scripts before the worker verifies its parent rule. When enabling or disabling on an already loaded page, reload once if the site needs its original event handlers restored or the guard installed before the first page script.
 - Auto-next avoids ambiguous controls, disabled buttons, form submissions and downloads. A player or website can still reject scripted navigation. Test a new rule on a lesson before leaving it unattended.
 - Background Play does not bypass DRM, login, paywalls, quizzes or proctoring. It does not change playback speed, skip content or mark lessons complete.
@@ -76,3 +76,9 @@ BROWSER_PATH=/usr/bin/microsoft-edge npm run test:browser
 ```
 
 Use `npm run screenshots` to refresh the three images above. With the `zip` command installed, `npm run package` writes `dist/background-play-1.0.0.zip` with the manifest at the archive root for both browsers.
+
+## Store submissions
+
+[Download the Chrome and Edge kit](https://github.com/jomardyan/Background-Play-extension/raw/refs/heads/main/store/background-play-store-kit-1.0.0.zip) or [browse its upload guide](store/README.md). Extract the kit and open `START.html`. Upload only the ZIP inside `store/upload/` as the extension package.
+
+Use `npm run store:art` to capture the English and Polish screens and render the logos and promotional artwork. Run `npm run store:kit` to rebuild and validate the submission files with `zip` and `unzip` installed. These commands do not publish anything.

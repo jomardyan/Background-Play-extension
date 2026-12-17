@@ -9,7 +9,9 @@
     "test:unit": "node --test tests/*.test.js",
     "test:browser": "node --test tests/*.browser.js",
     "screenshots": "node tests/screenshots.js",
-    "package": "node scripts/package.js"
+    "package": "node scripts/package.js",
+    "store:art": "node scripts/store/generate.js",
+    "store:kit": "npm run package && node scripts/store/kit.js"
   },
   "engines": {
     "node": ">=20.1"

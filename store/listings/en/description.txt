@@ -1,0 +1,23 @@
+Keep listening to a lecture while you take notes in another tab. Background Play helps audio and video keep playing on sites that pause when you switch tabs or windows.
+
+Start with one site
+
+Background Play is off on every site until you enable it. Open a lesson, click Background Play in the toolbar and turn it on for that site. Approve access when prompted, then start playback as usual. The default shortcut to toggle the current site is Alt + Shift + Y.
+
+Control playback
+
+• On enabled sites, the page sees the tab as visible and focused. If a player still pauses, the extension tries to resume it.
+• The extension respects pauses after a detected click, tap or keypress. Adjust this time window in Settings. Some native controls and system media keys hide these events, so playback may resume unexpectedly.
+• If a player keeps pausing, the extension stops retrying and shows a warning in the toolbar.
+
+Continue to the next lesson
+
+Turn on Auto-next to click the page’s Next button after playback ends. Choose a delay and set a limit on consecutive advances. If the extension can’t find the right button, use Pick Next to select it directly on the page.
+
+Site access and privacy
+
+Some embedded players need separate site access. Add their addresses in Settings, where you can also turn on All sites, set exceptions and export or import your rules.
+
+Your browser can sync settings, including button selectors and the origins (scheme, host and port) of sites and embedded players. Background Play processes playback events, button labels and input timing on your device. It records no key values or playback history and sends no analytics to the developer.
+
+Some players and browser autoplay settings can limit playback. The extension doesn’t skip lessons, mark them complete or bypass access restrictions.

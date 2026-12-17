@@ -24,7 +24,7 @@
         <span class="state" id="state" data-i18n="loading"></span>
         <strong id="origin" class="truncate"></strong>
       </span>
-      <input type="checkbox" class="switch" id="enabled" role="switch" data-label="toggleCommand" disabled>
+      <input type="checkbox" class="switch" id="enabled" aria-describedby="dataUse" role="switch" data-label="toggleCommand" disabled>
       <svg class="wave" viewBox="0 0 340 48" preserveAspectRatio="none" aria-hidden="true">
         <path d="M-5 28 Q50 8 130 29 T280 22 T390 34"/>
         <path d="M-5 32 Q50 12 130 33 T280 26 T390 38"/>
@@ -35,6 +35,7 @@
     </label>
     <div id="notice" role="status" hidden></div>
     <div id="controls" hidden>
+      <p class="data-use" id="dataUse"><span data-i18n="dataUse"></span> <a data-i18n="privacyPolicy" target="_blank" rel="noopener noreferrer"></a></p>
       <dl class="stats">
         <div>
           <dt>

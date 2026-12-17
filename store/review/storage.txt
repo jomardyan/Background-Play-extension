@@ -1,0 +1,1 @@
+Save preferences, site and player origins, delays and user-selected CSS selectors in browser sync storage. Session storage keeps tab and frame status, input and resume timestamps, pending navigation, safety counts and notification limits across service worker restarts. Session data does not sync.

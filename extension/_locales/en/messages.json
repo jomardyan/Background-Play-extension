@@ -2,6 +2,8 @@
   "extensionName": { "message": "Background Play" },
   "extensionDescription": { "message": "Keep audio and video playing when you switch tabs or windows. Choose sites and automatically start the next lesson." },
   "toggleCommand": { "message": "Toggle Background Play for this site" },
+  "dataUse": { "message": "Enabling a site allows local use of playback events, input timing and button labels to resume media and find Next. Your browser may sync site and player addresses, selectors and settings." },
+  "privacyPolicy": { "message": "Privacy policy" },
   "settings": { "message": "Settings" },
   "loading": { "message": "Loading…" },
   "unsupported": { "message": "Unavailable here" },
