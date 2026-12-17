@@ -26,13 +26,17 @@
     section { position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
       width: min(440px, calc(100vw - 64px)); padding: 16px;
       color: #152938; background: white; border: 1px solid #d5e0e5; border-radius: 16px;
-      box-shadow: 0 8px 40px #06304133; font: 14px/1.5 system-ui, sans-serif; }
-    strong { font-size: 16px; }
+      box-shadow: 0 8px 40px #06304133;
+      font-family: -apple-system-body, ui-sans-serif, -apple-system, BlinkMacSystemFont, system-ui,
+        "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+      font-size: 16px; line-height: 1.5; }
+    strong { font-size: 18px; }
     p { margin: 4px 0 12px; color: #43576b; }
-    code { display: block; padding: 7px 10px; font-size: 13px; overflow-wrap: anywhere;
+    code { display: block; padding: 7px 10px; font-family: inherit; font-size: 14px; overflow-wrap: anywhere;
       background: #edf8f7; border-radius: 6px; color: #006754; margin: 8px 0; }
     [hidden] { display: none; }
-    button { pointer-events: auto; cursor: pointer; border: 0; color: #16384c; font: 600 13px/1.5 system-ui, sans-serif;
+    button { pointer-events: auto; cursor: pointer; border: 0; color: #16384c; font: inherit; font-size: 14px; font-weight: 600;
       border-radius: 8px; padding: 8px 12px; background: #edf3f6; }
     button + button { color: white; background: #007963; margin-left: 8px; }
     button:hover { filter: brightness(.94); }

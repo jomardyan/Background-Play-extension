@@ -113,3 +113,37 @@ test('Polish settings and unsupported-tab popup work with the shipped permission
   assert.equal(await panel.locator('#options').innerText(), 'Ustawienia');
   assert.deepEqual(errors, []);
 });
+
+test('toolbar, settings and picker share system fonts independently of page typography', async t => {
+  const { page, options, popup, save, close, errors } = await launch();
+  t.after(close);
+  await save(configured({ delayMs: 60000 }));
+  await page.goto(lesson);
+  await page.addStyleTag({ content: 'body { font: 24px serif }' });
+  const panel = await popup();
+
+  const font = locator => locator.evaluate(element => {
+    const { fontFamily, fontSize } = getComputedStyle(element);
+    return { fontFamily, fontSize };
+  });
+  const base = await font(options.locator('body'));
+  assert.match(base.fontFamily, /\bsystem-ui\b/);
+  assert.equal(base.fontSize, '16px');
+  assert.deepEqual(await font(panel.locator('body')), base);
+  for (const element of [options.locator('#save'), panel.locator('#delayMs'), panel.locator('kbd')]) {
+    assert.equal((await font(element)).fontFamily, base.fontFamily);
+  }
+
+  const delay = panel.locator('#delayMs');
+  assert.equal(await delay.inputValue(), '60000');
+  assert.ok(await delay.evaluate(input => input.scrollWidth <= input.clientWidth));
+
+  await panel.click('#pickNext');
+  const dialog = page.getByRole('dialog');
+  assert.deepEqual(await font(dialog), base);
+  await page.click('#lesson');
+  assert.equal((await font(dialog.locator('code'))).fontFamily, base.fontFamily);
+  assert.equal((await font(dialog.getByRole('button').first())).fontFamily, base.fontFamily);
+  assert.deepEqual(await font(page.locator('body')), { fontFamily: 'serif', fontSize: '24px' });
+  assert.deepEqual(errors, []);
+});
